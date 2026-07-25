@@ -1,7 +1,8 @@
 {
   "name": "@mmillan76/aemet-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server exposing AEMET (Spanish weather agency) data to AI agents",
+  "mcpName": "io.github.mmillan76/aemet-mcp",
   "license": "MIT",
   "type": "module",
   "bin": {
