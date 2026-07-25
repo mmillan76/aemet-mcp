@@ -99,10 +99,31 @@ No montes las 3 tools a la vez. El orden es:
   repo y para; los comandos irreversibles los lanzo yo.
 
 ## Checklist de publicación (cuando las 3 tools funcionen)
-- [ ] README con instalación y ejemplo de config de cliente MCP.
-- [ ] LICENSE (MIT).
-- [ ] `server.json` con `AEMET_API_KEY` como input `secret`.
-- [ ] Verificar que `npx -y <paquete>` arranca de verdad (bin + shebang + dist).
-- [ ] Publicar paquete en npm.
-- [ ] `mcp-publisher init` → revisar `server.json` → `login` → `publish`.
-- [ ] Alta en mcp.so y Smithery.
+- [x] README con instalación y ejemplo de config de cliente MCP.
+- [x] LICENSE (MIT).
+- [x] `server.json` con `AEMET_API_KEY` como input `secret`.
+- [x] Verificar que `npx -y <paquete>` arranca de verdad (bin + shebang + dist) — probado con `npm link`.
+- [x] Publicar paquete en npm.
+- [x] `mcp-publisher init` → revisar `server.json` → `login` → `publish`.
+- [x] Alta en mcp.so. Smithery aparcado (exige empaquetar como `.mcpb` + su CLI propia;
+      revalorar cuando haya más servidores en la serie o alguno exponga transporte HTTP remoto).
+
+## Estado de publicación
+- **npm**: [`@mmillan76/aemet-mcp`](https://www.npmjs.com/package/@mmillan76/aemet-mcp)
+  (con scope — el nombre `aemet-mcp` sin scope ya lo tiene un paquete de
+  terceros no relacionado). `package.json` lleva `mcpName` apuntando al
+  nombre del registro; si cambia el `name` de `server.json`, hay que
+  actualizar `mcpName` también y republicar versión.
+- **Registro oficial MCP**: `io.github.mmillan76/aemet-mcp` (auth vía
+  `mcp-publisher login github`).
+- **GitHub**: https://github.com/mmillan76/aemet-mcp — rama `master`
+  protegida (requiere PR, `enforce_admins` incluido). Cualquier cambio va
+  por rama + `gh pr create`, no hay push directo a `master`.
+- **mcp.so**: enviado vía formulario, pendiente de cola de revisión.
+
+## Ideas pendientes (sin implementar, del feedback del post en dev.to)
+- Errores tipados en `aemet-client.ts`: hoy todo cuelga de una única
+  `AemetApiError` con `statusCode` opcional (con caso especial para 429).
+  Separar en subclases (`RateLimitedError`, `NotFoundError`, `AuthError`...)
+  para que el agente decida programáticamente si reintentar, pedir otro
+  input o parar, en vez de tener que interpretar el mensaje.
