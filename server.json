@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mmillan76/aemet-mcp",
+  "description": "MCP server exposing AEMET (Spanish State Meteorological Agency) weather data to AI agents: municipality forecasts, station observations and weather warnings.",
+  "title": "AEMET",
+  "repository": {
+    "url": "https://github.com/mmillan76/aemet-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "aemet-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "AEMET_API_KEY",
+          "description": "Free AEMET OpenData API key. Request one at https://opendata.aemet.es/centrodedescargas/altaUsuario",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
