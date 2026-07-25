@@ -6,6 +6,14 @@ principal es didáctico: cerrar el ciclo completo build → publicar → descubr
 
 Mantenlo simple. Prefiero 3 tools sólidas y bien tipadas a 10 a medias.
 
+## Estado actual (este repo YA está publicado — NO es greenfield)
+La v1 está construida, publicada y funcionando en Claude Desktop (ver "Estado de
+publicación" más abajo para nombres y URLs reales). Implicaciones al trabajar aquí:
+- Las secciones "Orden de trabajo" y el "Checklist de publicación" son referencia
+  histórica de cómo se levantó el repo, no tareas abiertas.
+- El trabajo futuro son iteraciones sobre algo vivo y ya publicado, no un montaje
+  desde cero. Antes de cambiar algo, asume que ya existe y funciona.
+
 ## Objetivo del proyecto
 - Producto público en npm + GitHub, licencia MIT.
 - Publicado en el registro oficial de MCP y en directorios (mcp.so, Smithery).
@@ -95,8 +103,9 @@ No montes las 3 tools a la vez. El orden es:
 - No añadir tools fuera de las 3 iniciales sin que yo lo pida.
 - No introducir dependencias pesadas si fetch nativo basta.
 - No inventar endpoints de AEMET: si hay duda, pregúntame o consulta la doc.
-- **No publicar nada.** Ni `npm publish` ni `mcp-publisher publish`. Prepara el
-  repo y para; los comandos irreversibles los lanzo yo.
+- **No lanzar comandos irreversibles.** Ni `npm publish` ni `mcp-publisher publish`.
+  Prepara el repo (incluido el bump de versión) y para; publico yo. `master` está
+  protegida: los cambios van por rama + PR, nunca push directo.
 
 ## Checklist de publicación (cuando las 3 tools funcionen)
 - [x] README con instalación y ejemplo de config de cliente MCP.
@@ -127,3 +136,7 @@ No montes las 3 tools a la vez. El orden es:
   Separar en subclases (`RateLimitedError`, `NotFoundError`, `AuthError`...)
   para que el agente decida programáticamente si reintentar, pedir otro
   input o parar, en vez de tener que interpretar el mensaje.
+- **IMPORTANTE — no implementar esto por tu cuenta.** Es backlog: espera a que yo
+  lo pida explícitamente. Prioridad actual: peldaño 2 (otro repo). Cuando toque,
+  será un cambio quirúrgico en `aemet-client.ts` + bump de versión, sin reescribir
+  el patrón de dos pasos ni cambiar las firmas de las tools.
