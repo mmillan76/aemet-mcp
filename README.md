@@ -24,7 +24,7 @@ Three tools, well-typed, backed by AEMET's official OpenData API:
 No install needed — run it directly with `npx`:
 
 ```bash
-npx -y aemet-mcp
+npx -y @mmillan76/aemet-mcp
 ```
 
 The server communicates over stdio, so it's meant to be launched by an MCP
@@ -44,7 +44,7 @@ Add to your MCP client config (e.g. `claude_desktop_config.json`):
   "mcpServers": {
     "aemet": {
       "command": "npx",
-      "args": ["-y", "aemet-mcp"],
+      "args": ["-y", "@mmillan76/aemet-mcp"],
       "env": {
         "AEMET_API_KEY": "your-api-key-here"
       }
@@ -54,7 +54,7 @@ Add to your MCP client config (e.g. `claude_desktop_config.json`):
 ```
 
 Any other MCP client that supports stdio servers works the same way — point
-it at `npx -y aemet-mcp` with `AEMET_API_KEY` set in the environment.
+it at `npx -y @mmillan76/aemet-mcp` with `AEMET_API_KEY` set in the environment.
 
 ## Local development
 

@@ -12,7 +12,7 @@
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
-      "identifier": "aemet-mcp",
+      "identifier": "@mmillan76/aemet-mcp",
       "version": "0.1.0",
       "transport": {
         "type": "stdio"

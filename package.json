@@ -1,5 +1,5 @@
 {
-  "name": "aemet-mcp",
+  "name": "@mmillan76/aemet-mcp",
   "version": "0.1.0",
   "description": "MCP server exposing AEMET (Spanish weather agency) data to AI agents",
   "license": "MIT",
@@ -10,6 +10,9 @@
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=20"
   },
