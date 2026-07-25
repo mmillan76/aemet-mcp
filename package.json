@@ -1,0 +1,32 @@
+{
+  "name": "aemet-mcp",
+  "version": "0.1.0",
+  "description": "MCP server exposing AEMET (Spanish weather agency) data to AI agents",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "aemet-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc --watch"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "fast-xml-parser": "^5.10.1",
+    "tar-stream": "^3.2.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/tar-stream": "^3.1.4",
+    "typescript": "^5.6.0"
+  }
+}
